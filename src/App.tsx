@@ -23,7 +23,7 @@ const MessagingApp = () => {
   // Fetch stats
   const fetchStats = async () => {
     try {
-      const response = await fetch(`https://supportive-youthfulness-production-5697.up.railway.app/api/user/stats`);
+      const response = await fetch(`${API_BASE_URL}/api/user/stats`);
       if (response.ok) {
         const data = await response.json();
         setStats(data);
@@ -36,7 +36,7 @@ const MessagingApp = () => {
   // Fetch active messages
   const fetchMessages = async () => {
     try {
-      const response = await fetch(`https://supportive-youthfulness-production-5697.up.railway.app/api/user/messages`);
+      const response = await fetch(`${API_BASE_URL}/api/user/messages`);
       if (response.ok) {
         const data = await response.json();
         setMessages(data);
@@ -60,7 +60,7 @@ const MessagingApp = () => {
     setError('');
     try {
       const response = await fetch(
-        `https://supportive-youthfulness-production-5697.up.railway.app/api/user/random-contacts?message_id=${selectedMessage.id}&user_session=${userSession}`
+        `${API_BASE_URL}/api/user/random-contacts?message_id=${selectedMessage.id}&user_session=${userSession}`
       );
       
       if (response.ok) {
@@ -88,7 +88,7 @@ const MessagingApp = () => {
     setLoading(true);
     setError('');
     try {
-      const response = await fetch(`https://supportive-youthfulness-production-5697.up.railway.app/api/user/send-batch`, {
+      const response = await fetch(`${API_BASE_URL}/api/user/send-batch`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -132,7 +132,7 @@ const MessagingApp = () => {
     setLoading(true);
     setError('');
     try {
-      const response = await fetch(`https://supportive-youthfulness-production-5697.up.railway.app/api/user/send-whatsapp`, {
+      const response = await fetch(`${API_BASE_URL}/api/user/send-whatsapp`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -189,7 +189,7 @@ const MessagingApp = () => {
     </div>
   );
 
-  const ProgressBar: React.FC<ProgressBarProps> = ({ current, max, label }) => {
+  const ProgressBar = ({ current, max, label }: any) => {
     const percentage = Math.min((current / max) * 100, 100);
     const isNearLimit = percentage > 80;
     
