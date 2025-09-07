@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Send, MessageCircle, BarChart3, RefreshCw, Users, Smartphone, CheckCircle, AlertCircle } from 'lucide-react';
 
-const API_BASE_URL = import.meta.env.URL;
-console.log(API_BASE_URL) 
+const API_BASE_URL = 'http://localhost:8000'; // Adjust this to your FastAPI server URL
 
 const MessagingApp = () => {
   const [stats, setStats] = useState({
@@ -190,7 +189,7 @@ const MessagingApp = () => {
     </div>
   );
 
-  const ProgressBar = ({ current, max, label }) => {
+  const ProgressBar: React.FC<ProgressBarProps> = ({ current, max, label }) => {
     const percentage = Math.min((current / max) * 100, 100);
     const isNearLimit = percentage > 80;
     
